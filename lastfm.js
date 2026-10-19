@@ -94,6 +94,8 @@ async function sendScrobbleRequest(title, artist, album, duration) {
 		format: "json"
 	});
 
+	console.log("Sent Scrobble Request");
+
 	await fetch("https://ws.audioscrobbler.com/2.0/", {
 		method: "POST",
 		headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -124,6 +126,9 @@ async function sendNowPlayingRequest(title, artist, album, duration) {
 		api_sig: apiSig,
 		format: "json"
 	});
+
+
+	console.log("Sent Now Playing Request");
 
 	await fetch("https://ws.audioscrobbler.com/2.0/", {
 		method: "POST",

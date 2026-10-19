@@ -35,17 +35,19 @@
         <p class="mt-8 warning-text">No track is playing right now</p>
     </div>
 
-    <div id="track-page" style="max-width: calc(8px + 8px + 320px);" hidden>
+    <div id="track-page" style="max-width: calc(24px + 24px + 320px);" hidden>
         <div class="content">
-            <img id="artwork" src=""
-                style="width: 320px; aspect-ratio: 1 / 1; border-radius: 12px; object-fit: contain;">
+            <div style="padding: 24px;">
+                <img id="artwork" src=""
+                    style="width: 320px; aspect-ratio: 1 / 1; border-radius: 12px; object-fit: contain;">
 
-            <div class="fit" style="margin-top: 8px;">
-                <p id="title" style="font-weight: 600; flex-shrink: 0; font-size: 1rem;">Track Title</p>
-                <p id="album-artist" style="font-size: 0.8rem;">Track Artist - Track Album</p>
+                <div class="fit" style="margin-top: 8px;">
+                    <p id="title" style="font-weight: 600; flex-shrink: 0; font-size: 1rem;">Track Title</p>
+                    <p id="album-artist" style="font-size: 0.8rem;">Track Artist - Track Album</p>
+                </div>
             </div>
-
-            <div style="margin-top: 8px; display: flex; align-items: center; background-color: var(--n1); border-radius: 12px; padding: 4px;">
+            <div
+                style="margin-top: 8px; display: flex; align-items: center; background-color: var(--n1); border-radius: 0px; padding: 4px;">
                 <button id="scrobble-button"
                     style="display: flex; align-items: center; background: none; color: var(--t0); border-radius: 8px; padding: 8px;">
                     <svg id="scrobble-icon" width="24" height="24" viewBox="0 0 256 256" fill="none"
@@ -68,8 +70,7 @@
 
                 <div style="flex-grow: 1;"></div>
 
-                <button id="settings-button"
-                    style="background: none; padding: 8px; border-radius: 8px; display: flex;">
+                <button id="settings-button" style="background: none; padding: 8px; border-radius: 8px; display: flex;">
                     <svg style="cursor: pointer;" width="24" height="24" viewBox="0 0 256 256" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path

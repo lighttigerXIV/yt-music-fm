@@ -12,6 +12,12 @@ let sentNowPlaying = false;
 let sentScrobble = false;
 let secondsPlayed = 0;
 
+// Metadata
+let metaTitle = "";
+let metaArtist = "";
+let metaAlbum = "";
+let metaArtwork = "";
+
 // Track
 let title = "";
 let artist = "";
@@ -29,30 +35,24 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 		});
 	}
 
-	if (message.action === "getSession") {
-		sendResponse({
-			loggedIn: session.loggedIn,
-			username: session.username,
-			token: session.token,
-		});
-	}
-
 	if (message.action === "changedScrobble") {
 		chrome.storage.local.get(["scrobble"]).then((result) => {
 			scrobble = result.scrobble !== false;
-
-			console.debug("Scrobble changed to: ", scrobble);
-
-			if (scrobble) {
-				sendNowPlaying();
-			}
 		});
 	}
 });
 
-function sendNowPlaying() {
+window.addEventListener("message", (event) => {
+	if (event.source !== window) return;
+	if (!event.data || event.data.action !== "metadata") return;
 
-}
+	let metadata = event.data.metadata;
+
+	metaTitle = metadata.title ?? "";
+	metaArtist = metadata.artist ?? "";
+	metaAlbum = metadata.album ?? "";
+	metaArtwork = metadata.artwork ?? "";
+})
 
 let nowPlayingTimeout = null;
 
@@ -60,15 +60,6 @@ async function loadScrobbling() {
 	setInterval(async () => {
 		if (!loggedIn) { return; }
 
-		const metadata = navigator.mediaSession.metadata;
-
-		if (!metadata) { return; }
-
-
-		const metaTitle = metadata.title;
-		const metaArtist = metadata.artist;
-		const metaAlbum = metadata.album;
-		const metaCoverURL = metadata.artwork[metadata.artwork.length - 1].src;
 		const domTime = document.querySelector("ytmusic-player-bar .time-info")?.textContent.trim();
 
 		if (metaTitle === "" || metaArtist === "" || !domTime) { return; }
@@ -78,7 +69,7 @@ async function loadScrobbling() {
 
 		const isNewTrack = metaTitle !== title || metaArtist !== artist || metaAlbum !== album
 
-		const canSendScrobbleRequest = trackDurationSeconds > 30 // Tracks has at least 30 seconds
+		const canSendScrobbleRequest = trackDurationSeconds > 30 // Track has at least 30 seconds
 			&& (secondsPlayed >= trackDurationSeconds / 2 || secondsPlayed > 4 * 60) // Played enough of the track or podcast (half the track or 4 minutes)
 			&& !sentScrobble // Hasn't sent the scrobble request
 
@@ -108,9 +99,9 @@ async function loadScrobbling() {
 			title = metaTitle;
 			artist = metaArtist;
 			album = metaAlbum;
-			coverURL = metaCoverURL;
+			coverURL = metaArtwork;
 
-			// Tell poupup that track has changed
+			// Tell popup that track has changed
 			chrome.runtime.sendMessage({
 				action: "trackChanged"
 			});

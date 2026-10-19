@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Music FM",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "An extension to sync Last FM and YouTube Music",
   "icons": {
     "48": "icons/icon48.png",
@@ -11,23 +11,47 @@
     "gecko": {
       "id": "yt-music-fm-public@afonseca.dev",
       "data_collection_permissions": {
-        "required": ["authenticationInfo"],
+        "required": [
+          "authenticationInfo"
+        ],
         "optional": []
       }
     }
   },
   "options_page": "options.html",
-  "permissions": ["storage", "activeTab", "storage"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "storage"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://music.youtube.com/*"],
-      "js": ["env.js", "lastfm.js", "content.js"]
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "env.js",
+        "lastfm.js",
+        "content.js"
+      ]
+    },
+    {
+      "matches": [
+        "*://music.youtube.com/*"
+      ],
+      "js": [
+        "main-world.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
     }
   ],
   "background": {
     "service_worker": "background.js"
   },
-  "host_permissions": ["https://ws.audioscrobbler.com/*"],
+  "host_permissions": [
+    "https://ws.audioscrobbler.com/*"
+  ],
   "action": {
     "default_popup": "popup.html"
   }
