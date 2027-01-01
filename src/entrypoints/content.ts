@@ -5,6 +5,8 @@ export default defineContentScript({
 	matches: ['https://music.youtube.com/*'],
 	runAt: 'document_start',
 	main() {
+		browser.runtime.sendMessage({ type: "session", session: null });
+
 		let session: Session = {
 			title: "",
 			artist: "",
@@ -27,7 +29,7 @@ export default defineContentScript({
 
 			const meta = e.data.meta;
 			const trackDurationSeconds = e.data.trackDurationSeconds;
-		
+
 
 			const isNewTrack = meta.title !== session.title
 				|| meta.artist !== session.artist

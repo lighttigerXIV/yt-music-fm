@@ -9,8 +9,9 @@
 	import PowerIcon from "@/lib/svgs/power.svg?component";
 	import HistoryIcon from "@/lib/svgs/history.svg?component";
 	import SettingsIcon from "@/lib/svgs/settings.svg?component";
+	import Logo from "@/lib/svgs/logo.svg?component";
 
-	let {onHistoryClick} = $props();
+	let { onHistoryClick } = $props();
 
 	let sessionValue = $state<Session | null>(null);
 	let scrobbleValue = $state(false);
@@ -134,7 +135,7 @@
 
 			<button
 				class="flex items-center justify-center p-3 pr-4 pl-4 rounded-full bg-n3 hover:brightness-95 cursor-pointer flex-1"
-				onclick={()=> onHistoryClick()}
+				onclick={() => onHistoryClick()}
 			>
 				<HistoryIcon class="h-6 w-6" />
 				<div class="mr-2"></div>
@@ -154,5 +155,8 @@
 		</div>
 	</div>
 {:else}
-	<div class="">Nothing Playing</div>
+	<div class="flex flex-col justify-center items-center p-6">
+		<Logo class="h-20 w-fit" />
+		<p class="mt-2 text-[1rem]">Nothing Track Playing</p>
+	</div>
 {/if}

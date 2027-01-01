@@ -13,8 +13,14 @@
         listenBrainzUsername
             .getValue()
             .then((v) => (listenBrainzUsernameValue = v));
-        tracks = await getListeningHistory();
+
+
         loading = false;
+
+        if (listenBrainzUsernameValue.trim() === "")
+            return
+
+        tracks = await getListeningHistory();
     });
 </script>
 
