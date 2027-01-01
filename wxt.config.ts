@@ -15,6 +15,7 @@ export default defineConfig({
 		host_permissions: [
 			'https://api.listenbrainz.org/*',
 			"https://music.youtube.com/*",
+			"https://coverartarchive.org/release/*"
 		],
 		icons: {
 			48: 'icon/48.png',

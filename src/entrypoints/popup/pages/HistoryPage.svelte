@@ -10,15 +10,11 @@
     let listenBrainzUsernameValue = $state("");
 
     onMount(async () => {
-        listenBrainzUsername
-            .getValue()
-            .then((v) => (listenBrainzUsernameValue = v));
-
+        listenBrainzUsernameValue = await listenBrainzUsername.getValue();
 
         loading = false;
 
-        if (listenBrainzUsernameValue.trim() === "")
-            return
+        if (listenBrainzUsernameValue.trim() === "") return;
 
         tracks = await getListeningHistory();
     });
