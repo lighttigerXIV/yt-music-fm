@@ -12,7 +12,10 @@ export default defineConfig({
 		name: 'YouTube Music Sync',
 		description: 'An extension to sync ListenBrainz and YouTube Music',
 		permissions: ['storage'],
-		host_permissions: ['https://api.listenbrainz.org/*'],
+		host_permissions: [
+			'https://api.listenbrainz.org/*',
+			"https://music.youtube.com/*",
+		],
 		icons: {
 			48: 'icon/48.png',
 			128: 'icon/128.png',
