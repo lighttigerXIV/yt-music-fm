@@ -157,6 +157,6 @@
 {:else}
 	<div class="flex flex-col justify-center items-center p-6">
 		<Logo class="h-20 w-fit" />
-		<p class="mt-2 text-[1rem]">Nothing Track Playing</p>
+		<p class="mt-2 text-[1rem]">No Track Playing</p>
 	</div>
 {/if}
